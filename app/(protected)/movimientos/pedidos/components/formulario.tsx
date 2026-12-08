@@ -592,7 +592,7 @@ export default function FormularioPedido({
             </div>
 
             {Boolean(factura?.trim()) && (
-              <div className="flex flex-col w-full sm:w-44 lg:w-48 shrink-0">
+              <div className="flex flex-col w-full sm:w-44 shrink-0">
                 <Label htmlFor="factura">Facturas</Label>
                 <Input
                   id="factura"
@@ -606,7 +606,7 @@ export default function FormularioPedido({
             )}
 
             {Boolean(guia_remision?.trim()) && (
-              <div className="flex flex-col w-full sm:w-44 lg:w-48 shrink-0">
+              <div className="flex flex-col w-full sm:w-44 shrink-0">
                 <Label htmlFor="guia_remision">Guías de remisión</Label>
                 <Input
                   id="guia_remision"

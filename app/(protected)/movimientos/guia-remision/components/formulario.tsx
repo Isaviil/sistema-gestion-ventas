@@ -76,7 +76,11 @@ const Validaciones = Joi.object<IGuiaRemisionCabecera>({
   ubigeo1: Joi.string().required(),
   ubigeo2: Joi.string().required(),
   peso: Joi.number().required(),
-  bultos: Joi.number().required(),
+  bultos: Joi.number().integer().min(1).required().messages({
+    "number.integer": "Ingrese un número entero",
+    "number.min": "Debe ingresar al menos 1 bulto",
+    "number.base": "Ingrese un número entero válido",
+  }),
   id_transp: Joi.number().required(),
   id_ven: Joi.number().required(),
   for_pago: Joi.number().required(),
@@ -772,7 +776,8 @@ export default function FormularioGuiaRemision({
               {/* Almacén origen */}
               <div className="col-span-12 md:col-span-2">
                 <Label htmlFor="codalm">
-                  {isTransferencia ? "Alm. origen" : "Almacén"}
+                  {isTransferencia ? "Alm. origen" : "Almacén"}{" "}
+                  <span className="text-red-500">*</span>
                 </Label>
                 <Controller
                   name="codalm"
@@ -790,6 +795,7 @@ export default function FormularioGuiaRemision({
                     >
                       <SelectTrigger
                         id="codalm"
+                        error={!!errors.codalm}
                         className="min-w-0 data-[placeholder]:!normal-case"
                       >
                         <SelectValue placeholder="Seleccione" />
@@ -812,7 +818,9 @@ export default function FormularioGuiaRemision({
               {/* Almacén destino */}
               {isTransferencia && (
                 <div className="col-span-12 md:col-span-2">
-                  <Label htmlFor="almdes">Alm. destino</Label>
+                  <Label htmlFor="almdes">
+                    Alm. destino <span className="text-red-500">*</span>
+                  </Label>
                   <Controller
                     name="almdes"
                     control={control}
@@ -927,6 +935,7 @@ export default function FormularioGuiaRemision({
                 <Input
                   id="ptopartida"
                   {...register("ptopartida")}
+                  error={!!errors.ptopartida}
                   disabled={!isAdd}
                 />
               </div>
@@ -963,6 +972,7 @@ export default function FormularioGuiaRemision({
                 <InputNumber
                   id="peso"
                   {...register("peso", { valueAsNumber: true })}
+                  error={!!errors.peso}
                   disabled={!isAdd}
                 />
               </div>
@@ -974,7 +984,12 @@ export default function FormularioGuiaRemision({
                 <Label htmlFor="dirent">
                   Punto de llegada <span className="text-red-500">*</span>
                 </Label>
-                <Input id="dirent" {...register("dirent")} disabled={!isAdd} />
+                <Input
+                  id="dirent"
+                  {...register("dirent")}
+                  error={!!errors.dirent}
+                  disabled={!isAdd}
+                />
               </div>
 
               <div className="col-span-6 md:col-span-3 lg:col-span-2 ">
@@ -1009,6 +1024,8 @@ export default function FormularioGuiaRemision({
                 <InputNumber
                   id="bultos"
                   {...register("bultos", { valueAsNumber: true })}
+                  error={!!errors.bultos}
+                  hint={errors.bultos?.message}
                   disabled={!isAdd}
                 />
               </div>
@@ -1035,6 +1052,7 @@ export default function FormularioGuiaRemision({
                     >
                       <SelectTrigger
                         id="id_transp"
+                        error={!!errors.id_transp}
                         className="min-w-0 data-[placeholder]:!normal-case"
                       >
                         <SelectValue placeholder="Seleccione" />
