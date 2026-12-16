@@ -219,6 +219,12 @@ body {
   --color-status-partial: #d69e16;
   --color-status-complete: #9333ea;
   --color-status-danger: #e94343;
+  --color-search-hover-bg: #e8e0d5;
+  --color-search-hover-icon: #000000;
+  --color-btn-secondary-bg: #e4e0dafa;
+  --color-btn-secondary-hover: #e8e0d5b4;
+  --color-btn-secondary-text: #0f172a;
+  --color-btn-secondary-border: #ddd4c8;
 }
 
 .dark {
@@ -274,4 +280,9 @@ body {
   --color-status-partial: #facc15;
   --color-status-complete: #c084fc;
   --color-status-danger: #f87171;
+  --color-search-hover-bg: #1f2937;
+  --color-search-hover-icon: #ffffff;
+  --color-btn-secondary-bg: rgba(129, 140, 248, 0.1);
+  --color-btn-secondary-text: #a5b4fc;
+  --color-btn-secondary-border: rgba(129, 140, 248, 0.2);
 }

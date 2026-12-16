@@ -75,7 +75,7 @@ const Validaciones = Joi.object<IGuiaRemisionCabecera>({
   rucaux: Joi.string().optional().allow("", null),
   ubigeo1: Joi.string().required(),
   ubigeo2: Joi.string().required(),
-  peso: Joi.number().required(),
+  peso: Joi.number().required().min(1),
   bultos: Joi.number().integer().min(1).required().messages({
     "number.integer": "Ingrese un número entero",
     "number.min": "Debe ingresar al menos 1 bulto",
@@ -888,7 +888,7 @@ export default function FormularioGuiaRemision({
                     />
                     <Button
                       type="button"
-                      className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center bg-transparent hover:bg-gray-200 dark:hover:bg-gray-800 rounded-r-md"
+                      className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)]"
                       disabled={!isAdd}
                       onClick={() => {
                         setOpenClientes(true);
@@ -953,7 +953,7 @@ export default function FormularioGuiaRemision({
                   />
                   <Button
                     type="button"
-                    className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center bg-transparent hover:bg-gray-200 dark:hover:bg-gray-800 rounded-r-md"
+                    className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)]"
                     onClick={() => {
                       setOpenUbigeo(true);
                       setUbigeoActual("ubigeo1");
@@ -1005,7 +1005,7 @@ export default function FormularioGuiaRemision({
                   />
                   <Button
                     type="button"
-                    className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center bg-transparent hover:bg-gray-200 dark:hover:bg-gray-800 rounded-r-md"
+                    className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)]"
                     onClick={() => {
                       setOpenUbigeo(true);
                       setUbigeoActual("ubigeo2");

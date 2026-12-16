@@ -567,7 +567,7 @@ export default function FormularioPedido({
                 />
                 <Button
                   type="button"
-                  className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white bg-transparent hover:bg-gray-200 dark:hover:bg-gray-800 rounded-r-md transition-colors cursor-pointer"
+                  className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)]"
                   disabled={!isAdd}
                   onClick={() => {
                     setOpenClientes(true);

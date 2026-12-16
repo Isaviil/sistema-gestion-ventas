@@ -11,9 +11,9 @@ export interface ICustomerCreateRequest {
   departamento: string;
   provincia: string;
   distrito: string;
-  id_ven: number;
+  id_ven: number | null;
   for_pago?: number | null;
-  id_tpoclie: number;
+  id_tpoclie: number | null;
   flg_activo?: boolean;
 }
 

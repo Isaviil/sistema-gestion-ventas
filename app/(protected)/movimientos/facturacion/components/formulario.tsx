@@ -74,14 +74,14 @@ const Validaciones = Joi.object<FacturacionCabecera>({
   fchdoc: Joi.string().required(),
   fchvto: Joi.string().required(),
   flg_incigv: Joi.boolean().required(),
-  for_pago: Joi.number().allow(null).optional(),
+  for_pago: Joi.number().required(),
   guia_remision: Joi.string().allow("", null).optional(),
   id_remision: Joi.number().allow(null).optional(),
   id_aux: Joi.number().allow(null).optional(),
   id_cpc: Joi.number().allow(null).optional(),
   id_ped: Joi.number().allow(null).optional(),
   id_tipdoc: Joi.number().required(),
-  id_ven: Joi.number().allow(null).optional(),
+  id_ven: Joi.number().required(),
   impadel: Joi.number().required(),
   impigv: Joi.number().required(),
   impsbt: Joi.number().required(),
@@ -862,7 +862,11 @@ export default function FormularioFactura({
                         setValue("codalm", str);
                       }}
                     >
-                      <SelectTrigger id="codalm" className="min-w-0">
+                      <SelectTrigger
+                        id="codalm"
+                        error={!!errors.codalm}
+                        className="min-w-0"
+                      >
                         <SelectValue placeholder="Seleccione" />
                       </SelectTrigger>
 
@@ -898,7 +902,7 @@ export default function FormularioFactura({
                 />
                 <Button
                   type="button"
-                  className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center bg-transparent hover:bg-gray-200 dark:hover:bg-gray-800 rounded-r-md"
+                  className="absolute right-0 top-0 h-full px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)]"
                   disabled={!isAdd}
                   onClick={() => {
                     setOpenClientes(true);

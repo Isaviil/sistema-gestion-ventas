@@ -62,7 +62,7 @@ export const CustomerValidator = Joi.object({
   tipo_pers: Joi.number().allow(null).optional(),
   tdoc_ide: Joi.string().allow("", null).optional(),
   ruc_aux: Joi.string().allow("", null).optional(),
-  dir_legal: Joi.string().allow("", null).optional(),
+  dir_legal: Joi.string().required(),
   referencia: Joi.string().allow("", null).optional(),
   telefono: Joi.string().allow("", null).optional(),
   email: Joi.string()
@@ -110,7 +110,7 @@ export function DialogAddCliente({
 
   const createDefaultValues = (): FormCustomerValues => ({
     des_aux: "",
-    tipo_pers: null,
+    tipo_pers: 1,
     tdoc_ide: "1",
     ruc_aux: "",
     dir_legal: "",
@@ -123,9 +123,9 @@ export function DialogAddCliente({
     departamento: "",
     provincia: "",
     distrito: "",
-    id_ven: 0,
+    id_ven: null,
     for_pago: null,
-    id_tpoclie: 0,
+    id_tpoclie: null,
     flg_activo: true,
   });
 
@@ -341,6 +341,12 @@ export function DialogAddCliente({
     }
   };
 
+  const onError = () => {
+    //data: IPedidoCabeceraFormState
+    //console.log(data);
+    toast.error("Complete los campos requeridos");
+  };
+
   /*
    *=========================
    * FORMULARIO
@@ -352,9 +358,7 @@ export function DialogAddCliente({
       open={open}
       setOpen={setOpen}
       title={isEditing ? "Editar cliente" : "Nuevo cliente"}
-      onSave={() => {
-        void handleSubmit(onSubmit)();
-      }}
+      onSave={handleSubmit(onSubmit, onError)}
       onClose={() => {
         setClearSelectionCounter((prev) => prev + 1);
       }}
@@ -367,7 +371,9 @@ export function DialogAddCliente({
         {/* Tipo de Cliente y Tipo de Persona */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label>Tipo de Cliente *</Label>
+            <Label>
+              Tipo de Cliente <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="id_tpoclie"
               control={control}
@@ -376,9 +382,7 @@ export function DialogAddCliente({
                   value={field.value ? String(field.value) : ""}
                   onValueChange={(value) => field.onChange(Number(value))}
                 >
-                  <SelectTrigger
-                    className={errors.id_tpoclie ? "border-red-500" : ""}
-                  >
+                  <SelectTrigger error={!!errors.id_tpoclie}>
                     <SelectValue placeholder="Seleccione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -388,15 +392,12 @@ export function DialogAddCliente({
                 </Select>
               )}
             />
-            {errors.id_tpoclie && (
-              <span className="text-xs text-red-500 mt-1 block">
-                {errors.id_tpoclie.message}
-              </span>
-            )}
           </div>
 
           <div>
-            <Label>Tipo de Persona</Label>
+            <Label>
+              Tipo de Persona <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="tipo_pers"
               control={control}
@@ -466,7 +467,7 @@ export function DialogAddCliente({
                 onClick={handleBuscarDocumento}
                 disabled={isSearchingDoc || !rucAuxValue}
                 title="Buscar en SUNAT/RENIEC"
-                className="px-3 py-2 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 disabled:opacity-50 transition-colors flex items-center justify-center min-w-[42px]"
+                className="px-2.5 flex items-center justify-center border border-[var(--color-border)] !text-[var(--color-label)] bg-transparent rounded-r-md transition-colors cursor-pointer enabled:hover:!text-[var(--color-full-white)] enabled:hover:bg-[var(--color-search-hover-bg)] dark:text-gray-300 dark:enabled:hover:text-white dark:enabled:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:border-[var(--color-border)] min-w-[42px]"
               >
                 {isSearchingDoc ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -480,24 +481,24 @@ export function DialogAddCliente({
 
         {/* Razón Social / Nombre */}
         <div>
-          <Label htmlFor="des_aux">Razón Social / Nombre *</Label>
+          <Label htmlFor="des_aux">
+            Razón Social / Nombre <span className="text-red-500">*</span>
+          </Label>
           <Input
             id="des_aux"
             type="text"
             className="pl-4"
+            error={!!errors.des_aux}
             {...register("des_aux")}
           />
-          {errors.des_aux && (
-            <span className="text-xs text-red-500 mt-1 block">
-              {errors.des_aux.message}
-            </span>
-          )}
         </div>
 
         {/* Vendedor y Forma de Pago */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label>Vendedor *</Label>
+            <Label>
+              Vendedor <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="id_ven"
               control={control}
@@ -507,9 +508,7 @@ export function DialogAddCliente({
                   value={field.value ? String(field.value) : ""}
                   onValueChange={(value) => field.onChange(Number(value))}
                 >
-                  <SelectTrigger
-                    className={errors.id_ven ? "border-red-500" : ""}
-                  >
+                  <SelectTrigger error={!!errors.id_ven}>
                     <SelectValue placeholder="Seleccione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -525,11 +524,6 @@ export function DialogAddCliente({
                 </Select>
               )}
             />
-            {errors.id_ven && (
-              <span className="text-xs text-red-500 mt-1 block">
-                {errors.id_ven.message}
-              </span>
-            )}
           </div>
 
           <div>
@@ -592,11 +586,14 @@ export function DialogAddCliente({
         {/* Dirección Legal y Referencia */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label htmlFor="dir_legal">Dirección Legal</Label>
+            <Label htmlFor="dir_legal">
+              Dirección Legal <span className="text-red-500">*</span>
+            </Label>
             <Input
               id="dir_legal"
               type="text"
               className="pl-4"
+              error={!!errors.dir_legal}
               {...register("dir_legal")}
             />
           </div>
@@ -614,7 +611,9 @@ export function DialogAddCliente({
         {/* Ubigeo en cascada */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-b py-3 my-2 dark:border-slate-800">
           <div>
-            <Label>Departamento *</Label>
+            <Label>
+              Departamento <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="id_departamento"
               control={control}
@@ -628,9 +627,7 @@ export function DialogAddCliente({
                     setValue("ubigeo", "");
                   }}
                 >
-                  <SelectTrigger
-                    className={errors.id_departamento ? "border-red-500" : ""}
-                  >
+                  <SelectTrigger error={!!errors.id_departamento}>
                     <SelectValue placeholder="Seleccione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -643,15 +640,12 @@ export function DialogAddCliente({
                 </Select>
               )}
             />
-            {errors.id_departamento && (
-              <span className="text-xs text-red-500 mt-1 block">
-                {errors.id_departamento.message}
-              </span>
-            )}
           </div>
 
           <div>
-            <Label>Provincia *</Label>
+            <Label>
+              Provincia <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="id_provincia"
               control={control}
@@ -664,13 +658,7 @@ export function DialogAddCliente({
                     setValue("ubigeo", "");
                   }}
                 >
-                  <SelectTrigger
-                    className={`${errors.id_provincia ? "border-red-500" : ""} ${
-                      !selectedDepartamento
-                        ? "opacity-50 cursor-not-allowed"
-                        : ""
-                    }`}
-                  >
+                  <SelectTrigger error={!!errors.id_provincia}>
                     <SelectValue placeholder="Seleccione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -686,15 +674,12 @@ export function DialogAddCliente({
                 </Select>
               )}
             />
-            {errors.id_provincia && (
-              <span className="text-xs text-red-500 mt-1 block">
-                {errors.id_provincia.message}
-              </span>
-            )}
           </div>
 
           <div>
-            <Label>Distrito *</Label>
+            <Label>
+              Distrito <span className="text-red-500">*</span>
+            </Label>
             <Controller
               name="ubigeo"
               control={control}
@@ -704,11 +689,7 @@ export function DialogAddCliente({
                   value={field.value ?? ""}
                   onValueChange={field.onChange}
                 >
-                  <SelectTrigger
-                    className={`${errors.ubigeo ? "border-red-500" : ""} ${
-                      !selectedProvincia ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
-                  >
+                  <SelectTrigger error={!!errors.ubigeo}>
                     <SelectValue placeholder="Seleccione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -724,11 +705,6 @@ export function DialogAddCliente({
                 </Select>
               )}
             />
-            {errors.ubigeo && (
-              <span className="text-xs text-red-500 mt-1 block">
-                {errors.ubigeo.message}
-              </span>
-            )}
           </div>
         </div>
       </div>

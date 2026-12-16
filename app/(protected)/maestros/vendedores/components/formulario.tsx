@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/app/components/ui/select";
 import { documentosData } from "@/app/services/estaticos";
+import { toast } from "react-toastify";
 
 interface DialogAddVendedorProps {
   open: boolean;
@@ -107,6 +108,10 @@ export function DialogAddVendedor({
    * =========================
    */
 
+  const onError = () => {
+    toast.error("Complete los campos requeridos");
+  };
+
   // LoadInitialData
   useEffect(() => {
     if (!data) {
@@ -154,9 +159,7 @@ export function DialogAddVendedor({
       open={open}
       setOpen={setOpen}
       title={isEditing ? "Editar vendedor" : "Nuevo vendedor"}
-      onSave={() => {
-        void handleSubmit(onSubmit)();
-      }}
+      onSave={handleSubmit(onSubmit, onError)}
       onClose={() => {
         setClearSelectionCounter((prev) => prev + 1);
       }}
@@ -167,18 +170,16 @@ export function DialogAddVendedor({
     >
       <div className="space-y-4">
         <div>
-          <Label htmlFor="nom_aux">Nombres</Label>
+          <Label htmlFor="nom_aux">
+            Nombres <span className="text-red-500">*</span>
+          </Label>
           <Input
             id="nom_aux"
             type="text"
             className="pl-4"
+            error={!!errors.nom_aux}
             {...register("nom_aux")}
           />
-          {errors.nom_aux && (
-            <span className="text-xs text-red-500 mt-1 block">
-              {errors.nom_aux.message}
-            </span>
-          )}
         </div>
 
         <div className="grid grid-cols-2 gap-4">

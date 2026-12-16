@@ -78,11 +78,18 @@ const Input: FC<InputProps> = ({
       opacity: 0.85,
     };
   } else if (error) {
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
     dynamicStyle = {
       backgroundColor: "var(--color-component-background)",
       color: "var(--color-regular-text)",
-      borderColor: "var(--color-accent-primary)",
-      boxShadow: isFocused ? "0 0 0 2px rgba(214, 61, 0, 0.2)" : "none",
+      borderColor: isDark ? "var(--color-accent-primary)" : "#ef4444",
+      boxShadow: isFocused
+        ? isDark
+          ? "0 0 0 2px rgba(214, 61, 0, 0.2)"
+          : "0 0 0 2px rgba(239, 68, 68, 0.2)"
+        : "none",
     };
   } else if (success) {
     dynamicStyle = {

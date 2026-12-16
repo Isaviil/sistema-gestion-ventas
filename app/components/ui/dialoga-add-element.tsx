@@ -2,6 +2,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, Save, Loader2 } from "lucide-react";
 import { cn } from "@/app/lib/utils";
+import { toast } from "react-toastify";
 
 interface DialogAddElementProps {
   open: boolean;

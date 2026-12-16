@@ -145,11 +145,18 @@ const InputNumber: FC<NumberInputProps> = ({
       boxShadow: "none",
     };
   } else if (error) {
+    const isDark =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark");
     dynamicStyle = {
       backgroundColor: "var(--color-component-background)",
       color: "var(--color-regular-text)",
-      borderColor: "var(--color-accent-primary)",
-      boxShadow: isFocused ? "0 0 0 2px rgba(214, 61, 0, 0.2)" : "none",
+      borderColor: isDark ? "var(--color-accent-primary)" : "#ef4444",
+      boxShadow: isFocused
+        ? isDark
+          ? "0 0 0 2px rgba(214, 61, 0, 0.2)"
+          : "0 0 0 2px rgba(239, 68, 68, 0.2)"
+        : "none",
     };
   } else if (success) {
     dynamicStyle = {
@@ -187,7 +194,10 @@ const InputNumber: FC<NumberInputProps> = ({
         className="text-[8px] ml-1 font-bold transition-colors duration-200"
         style={{
           color: error
-            ? "var(--color-accent-primary)"
+            ? typeof document !== "undefined" &&
+              document.documentElement.classList.contains("dark")
+              ? "var(--color-accent-primary)"
+              : "#ef4444"
             : success
               ? "var(--color-steel-ball-secondary)"
               : "var(--color-gray)",

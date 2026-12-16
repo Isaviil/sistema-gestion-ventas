@@ -61,7 +61,7 @@ const Button: React.FC<ButtonProps> = ({
       "bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 dark:shadow-blue-500/20 disabled:opacity-40 disabled:cursor-not-allowed",
     edit: "bg-[var(--color-accent-edit)] text-white border border-[var(--color-accent-edit)]/80 shadow-md shadow-[var(--color-accent-edit)]/25 transition-all duration-200 hover:brightness-95 dark:hover:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:brightness-100",
     success:
-      "bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:border-emerald-400/20 dark:hover:bg-emerald-400/15 dark:text-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed",
+      "bg-[var(--color-accent-primary)] border border-emerald-200 hover:bg-emerald-100 !text-[var(--color-excel-text)] dark:bg-emerald-400/10 dark:border-emerald-400/20 dark:hover:bg-emerald-400/15 dark:text-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed",
 
     danger:
       "bg-red-50/80 border border-red-200/80 hover:bg-red-100 text-red-700 shadow-sm transition-all duration-200 dark:bg-red-500/10 dark:border-red-400/20 dark:hover:bg-red-500/15 dark:text-red-400 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-red-50/80 disabled:shadow-none disabled:hover:bg-red-50/80 dark:disabled:bg-red-500/10 dark:disabled:hover:bg-red-500/10",
@@ -71,12 +71,11 @@ const Button: React.FC<ButtonProps> = ({
 
     info: "bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-600 dark:bg-blue-400/10 dark:border-blue-400/20 dark:hover:bg-blue-400/15 dark:text-blue-400 disabled:opacity-40 disabled:cursor-not-allowed",
 
-    secondary:
-      "bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 " +
-      "dark:bg-indigo-400/10 dark:border-indigo-400/20 dark:hover:bg-indigo-400/15 dark:text-indigo-300 " +
-      "disabled:bg-indigo-50/60 disabled:border-indigo-200/60 disabled:text-indigo-400 " +
-      "disabled:opacity-100 disabled:cursor-not-allowed " +
-      "dark:disabled:bg-indigo-400/5 dark:disabled:border-indigo-400/10 dark:disabled:text-indigo-500/70",
+    secondary: `bg-[var(--color-btn-secondary-bg)] border border-[var(--color-btn-secondary-border)] hover:bg-[var(--color-btn-secondary-hover)] text-[var(--color-btn-secondary-text)]
+      dark:bg-[var(--color-btn-secondary-bg)] dark:border-[var(--color-btn-secondary-border)] dark:hover:bg-indigo-400/15 dark:text-[var(--color-btn-secondary-text)]
+      disabled:bg-indigo-50/60 disabled:border-indigo-200/60 disabled:text-indigo-400
+      disabled:opacity-100 disabled:cursor-not-allowed
+      dark:disabled:bg-indigo-400/5 dark:disabled:border-indigo-400/10 dark:disabled:text-indigo-500/70`,
 
     outline:
       "bg-transparent border border-gray-300 hover:bg-gray-100 text-gray-700 dark:border-white/15 dark:hover:bg-white/5 dark:text-white/80 disabled:opacity-40 disabled:cursor-not-allowed",
