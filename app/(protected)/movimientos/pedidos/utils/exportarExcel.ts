@@ -5,7 +5,7 @@ const C = {
   white: "FFFFFFFF",
   black: "FF263238",
   border: "FFE2E6E9",
-  titleBg: "FF263D36",
+  titleBg: "FF0F172A",
   headerBg: "FFF0F2EF",
   danger: "FFDC2626",
 };
@@ -18,7 +18,7 @@ const style = (
   fontColor = C.black,
 ): XLSX.CellStyle => ({
   font: {
-    name: "Arial",
+    name: "Calibri",
     sz: fontSize,
     bold,
     color: { rgb: fontColor },
@@ -44,6 +44,13 @@ const fmtDate = (value: string) => {
 
   const [year, month, day] = value.substring(0, 10).split("-");
   return `${day}/${month}/${year}`;
+};
+
+const fmtMoneda = (value: string | null | undefined) => {
+  const clean = String(value ?? "").trim();
+  if (clean === "1") return "SOLES";
+  if (clean === "2") return "DÓLARES";
+  return clean;
 };
 
 export const exportPedidosExcel = (data: IPedidoListado[]) => {
@@ -80,7 +87,7 @@ export const exportPedidosExcel = (data: IPedidoListado[]) => {
   ws["A1"] = {
     v: `PEDIDOS - ${periodo}`,
     t: "s",
-    s: style(true, C.titleBg, "center", 16, C.white),
+    s: style(true, C.titleBg, "center", 14, C.white),
   };
 
   ws["!merges"] = [XLSX.utils.decode_range("A1:N1")];
@@ -107,7 +114,7 @@ export const exportPedidosExcel = (data: IPedidoListado[]) => {
       item.ocompra ?? "",
       item.vendedor,
       item.formapago,
-      item.codmon,
+      fmtMoneda(item.codmon),
       Number(item.impbto),
       Number(item.impigv),
       Number(item.imptot),

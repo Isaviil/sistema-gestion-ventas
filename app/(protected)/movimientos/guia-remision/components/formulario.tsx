@@ -407,6 +407,10 @@ export default function FormularioGuiaRemision({
   };
 
   const handleEliminarArticulo = () => {
+    const eliminado = detalles.find(
+      (v) => v.nroitm === selectedDetalle?.[0]?.nroitm,
+    );
+
     const nuevosDetalles = detalles
       .filter((v) => v.nroitm !== selectedDetalle?.[0]?.nroitm)
       .map((val, i) => ({
@@ -415,8 +419,8 @@ export default function FormularioGuiaRemision({
       }));
 
     if (
-      remision?.cabecera.id_ped !== null &&
-      !nuevosDetalles.some((item) => item.id_ped === remision?.cabecera.id_ped)
+      eliminado?.id_ped != null &&
+      !nuevosDetalles.some((item) => item.id_ped === eliminado.id_ped)
     ) {
       setValue("id_ped", null);
       setValue("pedido", null);
@@ -441,6 +445,7 @@ export default function FormularioGuiaRemision({
 
   const handleCommitPedido = (pedido: IPedidoPorCliente) => {
     if (!pedido || !pedido.id_ped) return;
+
     const year = pedido.fchdoc.slice(0, 4);
     setValue("id_ven", pedido.id_ven);
     setValue("for_pago", pedido.for_pago);

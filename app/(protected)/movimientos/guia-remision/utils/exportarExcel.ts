@@ -18,7 +18,7 @@ const style = (
   fontColor = C.black,
 ): XLSX.CellStyle => ({
   font: {
-    name: "Arial",
+    name: "Calibri",
     sz: fontSize,
     bold,
     color: { rgb: fontColor },
@@ -44,6 +44,13 @@ const fmtDate = (value: string | null) => {
 
   const [year, month, day] = value.substring(0, 10).split("-");
   return `${day}/${month}/${year}`;
+};
+
+const fmtMoneda = (value: string | null | undefined) => {
+  const clean = String(value ?? "").trim();
+  if (clean === "1") return "SOLES";
+  if (clean === "2") return "DÓLARES";
+  return clean;
 };
 
 // ======================================================
@@ -84,7 +91,7 @@ export const exportGuiasRemisionExcel = (data: IGuiaRemisionListado[]) => {
   ws["A1"] = {
     v: `GUÍAS DE REMISIÓN - ${periodo}`,
     t: "s",
-    s: style(true, C.titleBg, "center", 16, C.white),
+    s: style(true, C.titleBg, "center", 14, C.white),
   };
 
   ws["!merges"] = [XLSX.utils.decode_range("A1:N1")];
@@ -112,7 +119,7 @@ export const exportGuiasRemisionExcel = (data: IGuiaRemisionListado[]) => {
       item.factura ?? "",
       item.dirent ?? "",
       item.formapago ?? "",
-      item.codmon ?? "",
+      fmtMoneda(item.codmon),
       Number(item.tpocmb),
       Number(item.porigv),
       item.glosa ?? "",
