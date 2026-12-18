@@ -18,6 +18,7 @@ const obtenerId = async (context: RouteContext) => {
 
   return idPed;
 };
+
 export async function GET(_request: Request, context: RouteContext) {
   try {
     const idPed = await obtenerId(context);
@@ -44,6 +45,14 @@ export async function GET(_request: Request, context: RouteContext) {
           orderBy: { id_remision: "asc" },
           select: {
             numero: true,
+            factura: {
+              where: { flg_anu: false, estado: { not: "ANULADO" } },
+              select: { num_doc: true },
+            },
+            facturas: {
+              where: { flg_anu: false, estado: { not: "ANULADO" } },
+              select: { num_doc: true },
+            },
           },
         },
         facturas: {
@@ -90,9 +99,14 @@ export async function GET(_request: Request, context: RouteContext) {
       ),
     );
 
+    const facturasDesdeRemisiones = pedido.remisiones.flatMap((rem) => [
+      ...(rem.factura ?? []),
+      ...(rem.facturas ? [rem.facturas] : []),
+    ]);
+
     const numerosFactura = Array.from(
       new Set(
-        pedido.facturas
+        [...pedido.facturas, ...facturasDesdeRemisiones]
           .map((fac) => fac.num_doc?.trim())
           .filter((num): num is string => Boolean(num)),
       ),
